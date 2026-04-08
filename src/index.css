@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* =====================================================
+   DESIGN TOKENS — AI SAAS (DEEP BLUE & CYAN)
+   ===================================================== */
+:root {
+  /* --- Color Palette --- */
+  --col-bg:       #040B16;       /* Deepest Blue / Almost Black */
+  --col-primary:  #0B5ED7;       /* Deep Blue */
+  --col-cyan:     #38BDF8;       /* Cyan / Sky Blue */
+  --col-success:  #25D366;       /* WhatsApp Green */
+  
+  --col-text-main: #FFFFFF;      
+  --col-text-sub:  #94A3B8;      /* Slate 400 */
+  
+  --col-border:   rgba(56, 189, 248, 0.15); /* Light cyan border */
+
+  /* --- Glass Effects --- */
+  --glass-bg:     rgba(11, 94, 215, 0.05);
+  --glass-border: rgba(56, 189, 248, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* --- Typography --- */
+  --font: 'Plus Jakarta Sans', sans-serif;
+
+  /* --- Shadows --- */
+  --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.3), 0 0 40px rgba(11, 94, 215, 0.2);
+  --shadow-hover: 0 10px 40px rgba(56, 189, 248, 0.25);
+
+  /* --- Radius --- */
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  20px;
+  --r-xl:  32px;
+  --r-full: 9999px;
+
+  /* --- Transitions --- */
+  --t-base:   0.3s ease;
+  --t-slow:   0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* =====================================================
+   RESET & BASE
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font);
+  background: var(--col-bg);
+  background-image: 
+    radial-gradient(ellipse at top right, rgba(11,94,215,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(56,189,248,0.1) 0%, transparent 50%);
+  color: var(--col-text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =====================================================
+   WAVE / PARTICLE BACKGROUND EFFECTS
+   ===================================================== */
+.bg-wave {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="rgba(56,189,248,0.05)" stroke-width="0.5"/></svg>') repeat-y;
+  background-size: 100% auto;
+  z-index: -2;
+  opacity: 0.5;
+}
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+h1, h2, h3, h4 {
+  color: var(--col-text-main);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 3rem; }
+h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p { color: var(--col-text-sub); line-height: 1.7; }
+a { color: var(--col-cyan); text-decoration: none; transition: color var(--t-base); }
+
+/* =====================================================
+   LAYOUT UTILITIES
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: 1280px; /* Modern wider layout */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-pad { padding: 8rem 0; }
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+  margin: 0 auto;
+  width: 80%;
+}
+
+/* =====================================================
+   GLASSMORPHISM / CARDS
+   ===================================================== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-xl);
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+}
+
+.hover-glow:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--r-full);
+  transition: all var(--t-base);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--col-primary) 0%, var(--col-cyan) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--col-cyan);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes scroller {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.animate-scroll {
+  animation: scroller 20s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade-up { 
+  animation: fadeUp 0.8s cubic-bezier(0.23,1,0.32,1) both; 
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 4rem 0; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+}
